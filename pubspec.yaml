@@ -1,15 +1,12 @@
 name: neondrive
-description: "NeonDrive: Midnight Run - first-person pseudo-3D arcade cockpit racer."
-publish_to: "none"
+description: NeonDrive Midnight Run racing game
+publish_to: 'none'
 version: 1.0.0+1
-
 environment:
-  sdk: ">=3.3.0 <4.0.0"
-
+  sdk: '>=3.0.0 <4.0.0'
 dependencies:
   flutter:
     sdk: flutter
   audioplayers: ^6.1.0
-
 flutter:
   uses-material-design: true
