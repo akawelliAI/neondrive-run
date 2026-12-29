@@ -1,0 +1,19 @@
+name: Build Flutter APK
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+      - run: flutter create . --project-name neondrive
+      - run: sed -i 's/android:label="neondrive"/android:label="NeonDrive"/g' android/app/src/main/AndroidManifest.xml
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NeonDrive-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          
